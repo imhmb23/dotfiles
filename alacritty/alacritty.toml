@@ -157,3 +157,9 @@ action = "DecreaseFontSize"
 key = "Key0"
 mods = "Control"
 action = "ResetFontSize"
+
+[[keyboard.bindings]]
+key = "Escape"
+chars = "\u0003"
+
+

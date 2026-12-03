@@ -24,10 +24,9 @@ title = "alacritty"
 # SHELL CONFIGURATION (WINDOWS POWERSHELL DEFAULT)
 # ------------------------------------------------------------------------------
 [terminal.shell]
-program = "pwsh.exe"
-args = ["-NoLogo"]
+program = "psmux"
+args = ["new-session", "-A", "-s", "main"]
 
-# ------------------------------------------------------------------------------
 # FONT CONFIGURATION
 # ------------------------------------------------------------------------------
 [font]

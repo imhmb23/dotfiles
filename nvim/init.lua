@@ -15,11 +15,11 @@ vim.opt.expandtab = true          -- Convert tabs to spaces
 vim.opt.smartindent = true        -- Auto-indent new lines
 vim.opt.ignorecase = true         -- Case-insensitive search
 vim.opt.smartcase = true          -- Case-sensitive if uppercase used
-vim.opt.clipboard = "unnamedplus" -- Sync with Windows clipboard
+vim.opt.clipboard = "unnamedplus" -- Sync with system clipboard (needs wl-clipboard)
 vim.opt.termguicolors = true      -- True color support
-vim.opt.background = "dark"       -- Prevents E1568 background query & +q4D73 leak
+vim.opt.background = "dark"
 
--- Prevent Windows ConPTY / Alacritty escape sequence leaks on startup
+-- Fast key-code timeout
 vim.opt.ttimeout = true
 vim.opt.ttimeoutlen = 10
 
@@ -34,7 +34,7 @@ vim.keymap.set("n", "<leader>aad", 'ggVG"_d', { desc = "Select all and delete" }
 vim.keymap.set("n", "<leader>aact", "ggVGd", { desc = "Select all and cut" })
 
 -- ==============================================================================
--- TRANSPARENT BACKGROUND (Allows Alacritty opacity to show through)
+-- TRANSPARENT BACKGROUND (Lets terminal opacity show through)
 -- ==============================================================================
 local function transparent()
   local groups = {
@@ -51,21 +51,10 @@ transparent()
 vim.api.nvim_create_autocmd("ColorScheme", { callback = transparent })
 
 -- ==============================================================================
--- STARTUP REDRAW (Clears Windows ConPTY +q4D73 artifact in Windowed mode)
--- ==============================================================================
-vim.api.nvim_create_autocmd("VimEnter", {
-  callback = function()
-    vim.defer_fn(function()
-      vim.cmd("redraw!")
-    end, 50)
-  end,
-})
-
--- ==============================================================================
 -- PLUGIN MANAGER & DISCORD RICH PRESENCE (lazy.nvim + cord.nvim)
 -- ==============================================================================
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
